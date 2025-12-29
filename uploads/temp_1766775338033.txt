@@ -1,0 +1,68 @@
+# Ankani Sairam
+
+- Location: Amalapuram, Andhra Pradesh 533349, India
+- Email: ankanisairam07155@gmail.com
+- Phone: +91 93479 15855
+- LinkedIn: https://www.linkedin.com/in/narasimha-ankani-912166311/
+- GitHub: https://github.com/Ankanisairam/naramsimha
+
+## Professional Headline
+Entry-Level Data Scientist | Machine Learning & NLP | Generative AI (RAG, LLMs) | Python, SQL, Power BI
+
+## Professional Summary
+Aspiring Data Scientist with a strong foundation in Python, Machine Learning, and Data Analytics. Skilled in exploratory data analysis (EDA), predictive modeling, and data visualization, with hands-on experience building Retrieval-Augmented Generation (RAG) systems and working with modern AI tooling. Passionate about leveraging data-driven insights to solve real-world problems and support impactful business decisions. A collaborative team player committed to continuous learning in statistics, machine learning, NLP, and MLOps. Seeking an entry-level data science role at an innovative firm that values analytics, coding, and a passion for data.
+
+## Core Competencies
+- Data Analysis: EDA, data cleaning, feature engineering, preprocessing
+- Visualization: Matplotlib, Seaborn, dashboarding (Power BI)
+- Machine Learning: Supervised/unsupervised learning, model training and evaluation (scikit-learn)
+- Deep Learning & NLP: Transformers, attention mechanisms, encoder-decoder architectures
+- Generative AI & LLMs: RAG, prompt engineering, fine-tuning, LLM integration
+- MLOps & Deployment: Model deployment practices, reproducible workflows
+- Programming & Data: Python, SQL
+
+## Tools, Libraries, and Platforms
+- Languages: Python, SQL
+- ML/DL: scikit-learn, PyTorch, Transformers, Hugging Face
+- AI/RAG Stack: LangChain, ChromaDB, OpenAI API, Groq API, Llama models
+- Visualization: Matplotlib, Seaborn, Power BI
+- Additional: Vector databases, prompt design, document processing (PDFs)
+
+## Professional Experience
+Ramanasoft Tech — Ameerpet, Hyderabad
+Internship
+- Supported staff with daily tasks to reduce workload and improve operational efficiency.
+- Applied academic concepts to industry scenarios, gaining hands-on exposure to real-world problem-solving.
+- Collaborated with cross-functional teams to analyze issues and develop practical solutions.
+- Managed multiple tasks while adhering to strict deadlines and deliverables.
+
+## Selected Projects
+1) Advanced Multi-Modal Retrieval-Augmented Generation (RAG) System
+- Summary: Developed a multi-modal RAG pipeline leveraging transformers, PyTorch, NLP, and deep learning to enable document retrieval, image processing, and text generation.
+- Highlights:
+  - Implemented self-attention mechanisms and encoder-decoder architectures.
+  - Fine-tuned models for improved retrieval and generation quality across modalities.
+  - Integrated LangChain, ChromaDB, OpenAI, and Groq APIs to enhance multi-document retrieval and vector-based semantic search.
+- Tech Stack: LangChain, Transformers, NLP, PyTorch, ChromaDB, OpenAI, Groq
+
+2) Intelligent Document Retrieval & Q&A with RAG
+- Summary: Built a document question-answering system that identifies relevant content from PDFs and generates structured, context-aware responses.
+- Highlights:
+  - Combined transformers and NLP for accurate context retrieval.
+  - Integrated LangChain, Hugging Face, ChromaDB, and Groq API for end-to-end processing.
+  - Designed a custom prompting method to improve response accuracy and relevance.
+- Tech Stack: LangChain, Hugging Face, Transformers, NLP, PyTorch, ChromaDB, Groq API, Llama models
+
+## Education
+- MBA, Human Resources (HR) — Adikavi Nannaya University, Andhra Pradesh (2023)
+- Bachelor of Commerce (Computers) — Adikavi Nannaya University, Andhra Pradesh (2021)
+
+## Areas of Interest
+- Data Science and Analytics
+- Machine Learning and Deep Learning
+- Natural Language Processing
+- Generative AI, LLMs, and RAG
+- MLOps and Model Deployment
+
+## Keywords
+Python, SQL, Power BI, EDA, Data Preprocessing, Data Visualization, Matplotlib, Seaborn, scikit-learn, PyTorch, Transformers, NLP, Attention Mechanisms, Encoder-Decoder, RAG, LangChain, ChromaDB, OpenAI API, Groq API, Hugging Face, Llama Models, Model Deployment, MLOps, Vector Search, Prompt Engineering, Document AI

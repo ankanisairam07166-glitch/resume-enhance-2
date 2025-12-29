@@ -1,0 +1,78 @@
+# Ankani Sairam
+Aspiring Data Scientist | Machine Learning | NLP | Generative AI | Data Analytics
+
+- Location: Amalapuram, Andhra Pradesh, 533349
+- Email: ankanisairam07155@gmail.com
+- Phone: +91 93479 15855
+- LinkedIn: https://www.linkedin.com/in/narasimha-ankani-912166311/
+- GitHub: https://github.com/Ankanisairam/naramsimha
+
+## Professional Summary
+Aspiring Data Scientist with a strong foundation in Python, Machine Learning, and Data Analytics. Skilled in exploratory data analysis (EDA), predictive modeling, and data visualization, with a passion for leveraging data-driven insights to solve real-world problems. Experienced in building Retrieval-Augmented Generation (RAG) systems and working with large language models. Eager to contribute to impactful business decisions by tackling big projects using modern AI/ML technologies. Collaborative team player committed to continuous learning and growth in statistics, machine learning, and data visualization. Seeking an entry-level role in data science at an innovative firm that values analytics, coding, and a passion for data.
+
+## Core Competencies
+- Data Analysis & Visualization
+- Machine Learning & Predictive Modeling
+- NLP and LLM Applications
+- Generative AI & RAG Systems
+- Model Deployment & MLOps Practices
+- Collaboration, Problem-Solving, Deadline Management
+
+## Technical Skills
+- Programming: Python, SQL
+- Data Analysis & Visualization: EDA, Data Preprocessing, Matplotlib, Seaborn, Power BI
+- Machine Learning & Deep Learning: scikit-learn, Transformers, PyTorch
+- NLP & AI: NLP pipelines, LLMs, GPT, Llama models, Prompting
+- Generative AI & LLMOps: LangChain, RAG, Fine-tuning
+- Vector Databases & Retrieval: ChromaDB
+- APIs & Integrations: OpenAI API, Groq API
+- MLOps & Deployment: Model deployment concepts, MLOps practices
+
+## Projects
+### Advanced Multi-Modal Retrieval-Augmented Generation (RAG) System
+- Built a multi-modal RAG system leveraging transformers, PyTorch, NLP, and deep learning for document retrieval, image processing, and text generation.
+- Implemented self-attention mechanisms and encoder–decoder architectures; fine-tuned models for improved retrieval relevance and generation quality.
+- Integrated LangChain for orchestration, ChromaDB for vector search, and OpenAI/Groq APIs to enhance multi-document retrieval and response quality.
+- Technologies: LangChain, Transformers, PyTorch, NLP, ChromaDB, OpenAI API, Groq API
+
+### Intelligent Document Retrieval & Q&A with RAG
+- Developed a document question-answering pipeline that parses PDFs, retrieves semantically relevant chunks, and generates structured, context-grounded responses.
+- Employed custom prompting strategies to improve answer accuracy and context adherence.
+- Integrated LangChain for chains/tooling, Hugging Face models for embeddings and generation, ChromaDB for vector retrieval, and Groq API for inference.
+- Technologies: LangChain, Hugging Face, Transformers, NLP, PyTorch, ChromaDB, Groq API, Llama Models
+
+## Experience
+### Ramanasoft Tech – Ameerpet, Hyderabad | Internship
+- Supported staff in daily operational tasks, improving team efficiency and reducing workload.
+- Applied academic concepts to real-world scenarios, contributing to problem analysis and solution design.
+- Collaborated cross-functionally to analyze issues and propose actionable solutions.
+- Managed multiple tasks under strict deadlines, demonstrating organization and accountability.
+
+## Education
+- MBA, Human Resources (HR) — Adikavi Nannaya University, Andhra Pradesh (2023)
+- Bachelor of Commerce (Computers) — Adikavi Nannaya University, Andhra Pradesh (2021)
+
+## Notable Strengths
+- Strong analytical mindset with hands-on experience in EDA and model development
+- Practical understanding of RAG systems, vector search, and LLM-based applications
+- Clear communication of technical concepts; team-oriented and proactive learner
+
+## Tools and Platforms
+- Python ecosystem, Jupyter/Colab
+- scikit-learn, PyTorch, Transformers
+- LangChain, ChromaDB
+- OpenAI API, Groq API
+- Matplotlib, Seaborn, Power BI
+- Git/GitHub
+- SQL
+
+## Open To
+- Roles: Data Scientist (Entry-Level), Data Analyst, Machine Learning Engineer (Junior), NLP Engineer (Junior)
+- Collaboration on AI/ML, NLP, and RAG-based projects
+
+## Links
+- LinkedIn: https://www.linkedin.com/in/narasimha-ankani-912166311/
+- GitHub: https://github.com/Ankanisairam/naramsimha
+- Email: ankanisairam07155@gmail.com
+- Phone: +91 93479 15855
+- Location: Amalapuram, Andhra Pradesh, 533349

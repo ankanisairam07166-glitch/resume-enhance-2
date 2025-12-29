@@ -1,0 +1,158 @@
+# Sai Nithish Dasari
+Senior GenAI Engineer & SaaS Tech Lead
+
+- Mobile: +91 8309474026
+- Email: dnnithis@gmail.com
+- LinkedIn: https://www.linkedin.com/in/dasari-sai-nithish-700797265/
+- GitHub: https://github.com/dsnme013
+
+## Professional Summary
+Senior GenAI Engineer and SaaS Tech Lead with 5+ years of experience spanning data analytics and AI, including 3+ years building and leading production-grade, AI-powered SaaS platforms across healthcare, enterprise, recruitment, and EdTech. Specialized in taking products from zero to production—defining product scope, system architecture, and cloud-native deployments—while leading AI and full‑stack teams. Proven delivery of agentic AI systems, compliance-driven healthcare platforms, and MLOps-heavy GenAI deployments with strong emphasis on security, IP protection, cost efficiency, and long-term maintainability. Hands-on experience with AWS and GCP-based MLOps pipelines, multi-tenant SaaS design, and API-first, cloud-native architectures.
+
+Industries: Healthcare (clinical trials, CDISC/CDASH), Recruitment/ATS, EdTech, Enterprise SaaS
+
+## Core Skills and Expertise
+- SaaS Architecture & Tech Leadership:
+  - End-to-end SaaS architecture (multi-tenant, RBAC, subscription models)
+  - Product-driven system design (MVP → V1 → scale), roadmap planning and execution
+  - API-first, cloud-native architectures; security-driven development and deployed environments
+  - Code reviews, mentoring, engineering standards, delivery workflows
+
+- Agentic AI & LLMs:
+  - Models: GPT-4/4o, Claude, Gemini, Mistral, LLaMA
+  - Orchestration: LangChain, AutoGen, CrewAI
+  - Techniques: prompt engineering, chain-of-thought, RAG, fine-tuning, evaluation
+
+- AI System Design:
+  - Retrieval-augmented generation, multi-agent pipelines, hierarchical document processing
+  - Evaluation frameworks: LLMJudge, custom metrics; critic–verifier loops; peer review agents
+
+- Graph & Knowledge Bases:
+  - Knowledge graph design and querying with Neo4j; RDF, SPARQL
+  - Entity linking, concept mapping, structured retrieval for clinical and QA systems
+
+- Machine Learning & NLP:
+  - Supervised/unsupervised learning, classic ML (XGBoost, scikit‑learn), deep learning (PyTorch)
+  - Transformers, embeddings, ranking models, clustering for error pattern detection
+
+- MLOps & Cloud:
+  - FastAPI microservices, Docker, CI/CD, model versioning and monitoring
+  - AWS (Lambda, SageMaker), Azure, Google Cloud
+  - Scalable APIs and microservices, cost/performance optimization
+
+- Data Engineering:
+  - Advanced EDA, preprocessing, feature engineering, SQL, Pandas
+  - Vector DBs: FAISS (HNSW), Pinecone, Qdrant, Weaviate
+  - Datastores: PostgreSQL, MongoDB
+
+- Programming & Tools:
+  - Python, SQL, Git, RESTful APIs, Hugging Face, Gradio, PyMuPDF, PyMuPDF4LLM, Tokenizers, PEFT
+
+## Professional Experience
+
+### Founder & Data Scientist | MGCV (MG3 Verse) Tech Pvt Ltd
+Mar 2025 – Present
+- Acting as Tech Lead and Product Owner for AI-powered SaaS in EdTech and Healthcare.
+- Defined product roadmap, MVP scope, and phased delivery; aligned business goals with scalable architecture.
+- Designed and deployed cloud-native SaaS: AI services, backend APIs, frontend apps, databases, CI/CD.
+- Led and mentored AI engineers, full‑stack developers, and interns; instituted coding standards and code reviews.
+- Built and shipped AI personalization engines, RAG pipelines, and multi-agent systems for learning and healthcare.
+- Owned architecture, security design, development practices, and cost/performance trade-offs.
+- Executed full lifecycle: ideation → development → deployment → scaling, ensuring reliability and maintainability.
+- Enabled product and services delivery models using reusable SaaS components.
+
+Selected Client Engagements:
+- NHRC (YSK Solutions) – https://yskinfotech.com/
+- Technilix – https://technilix.com/
+- Green Ocean Property Management – https://greenoceanpropertymanagement.com/
+- SympDirect – Smart Healthcare Triage & Navigation
+- Axsyntra – https://axsyntra.com/
+
+### Data Scientist | Quad One Technologies
+Nov 2024 – Jun 2025
+- Drove GenAI advancements in Clinion product suite across clinical trials and medical coding.
+- Built RAG, evaluation, and multi-agent workflows aligned to clinical standards and compliance.
+
+### AI & ML Engineer | Ramana Soft
+Mar 2023 – Sep 2024
+- Developed ML and GenAI solutions using LLMs and LangChain for diverse business applications.
+- Collaborated with senior engineers to design, prototype, and integrate AI features into production systems.
+
+### Data Analyst Associate – Competitor Monitoring Team (CMT) | Amazon
+Aug 2020 – Dec 2022
+- Contributed to Amazon’s e-commerce launches in Poland and Sweden.
+- Led cross-functional analytics on competitor trends; influenced strategic decisions.
+- Implemented analytics solutions improving customer retention by 15% and market share by 20%.
+- Drove insights that increased sales revenue by 10%.
+
+## Selected Projects
+
+### AI-Powered Recruitment Automation Platform | Senior GenAI Engineer
+- Tech: LangChain, GPT‑4o, FastAPI, MongoDB, BambooHR API, Python, Webhooks, Scheduler APIs, Neo4j, XGBoost, scikit‑learn, AutoGen, LLMOps
+- Built an intelligent multi-agent system automating end-to-end recruitment:
+  - Job intake → resume parsing → semantic screening → candidate evaluation → scheduling → communication
+- Specialized agents for semantic screening, calendar negotiation, assessment dispatch, and analytics.
+- Integrated with BambooHR ATS (REST + Webhooks) → 40% faster hiring cycles, 15+ recruiter hours saved weekly.
+- Employed graph DBs for candidate–job relationship modeling and context-aware profiling.
+- Used AutoGen for self-evolving workflows supporting dynamic orchestration and decision-making.
+
+### Agentic QBank Validation System (Archer Review) | Senior GenAI Engineer
+- Tech: GPT‑4, OpenAI API, LangChain, Python, JSON validation pipelines, PyMuPDF, healthcare domain-specific QA logic, Graph DB for concept mapping, clustering, AutoGen
+- Deployed a dual‑agent validation engine to audit 16+ healthcare exam formats (NCLEX, USMLE).
+- Implemented exam-specific rules (e.g., NCLEX “patient → client”), concept validation, and compliance checks.
+- Combined rule-based and LLM agents to detect mismatches in explanations, scoring, and terminology.
+- Achieved 92%+ error detection accuracy; reduced manual review workload by 50%+.
+- Leveraged graph DBs for question–concept mapping; AutoGen for iterative agent collaboration.
+
+### Clinical Protocol Question Answering with RAG | GenAI Engineer
+- Tech: GPT‑4o, LangChain, FAISS (HNSW), Sentence Transformers, PostgreSQL, PyMuPDF4LLM, Hugging Face, Neo4j, ranking models, AutoGen
+- Built RAG pipeline to answer queries from 70–80 page clinical trial protocols.
+- Chunked and embedded 500k+ sections; stored metadata in PostgreSQL; indexed with FAISS for high‑recall retrieval.
+- Delivered high-precision QA and summarization aligned with clinical trial standards.
+- Modeled semantic relationships between trial entities (endpoints, procedures, populations) in graph DBs.
+- Used AutoGen critic–verifier loops for iterative refinement.
+
+### Clinical Protocol Generation & Evaluation (Multi-Agent) | AI/ML Engineer
+- Tech: AutoGen, GPT‑4 Turbo, LangChain, prompt engineering, Python, Neo4j, evaluation heuristics
+- Designed a 3‑agent system (generator, peer reviewer, evaluator) for protocol drafting.
+- Applied chain‑of‑thought prompting with evaluation criteria (accuracy, completeness, regulatory alignment).
+- Improved content quality by 5 points in internal eval (91% → 96%).
+- Modeled protocol components (endpoints, arms, procedures) in graph DBs for structured peer review and relational QA.
+- Added lightweight ML pre‑scoring to triage outputs before human review.
+
+### CDASH Alignment via QLoRA + Unsloth Fine‑Tuning | AI/ML Engineer
+- Tech: QLoRA, Unsloth, LLaMA 3.1 8B, PEFT, Hugging Face, PyMuPDF4LLM, Tokenizers, Graph DBs, classifiers for error tagging
+- Fine‑tuned LLaMA‑8B with QLoRA + Unsloth on CDASH‑standard clinical fields.
+  - Trained 5K QA pairs over 5 epochs in ~7.5h on a single GPU.
+  - Achieved ~60% memory reduction and 2× faster inference via Unsloth optimization.
+- Built production pipelines for LLM QA, protocol generation, and fine‑tuning aligned with CDISC/CDASH compliance.
+- Mapped structured CDASH data to graph schemas for QA and error tracking.
+- Added ML pre‑labeling classifiers to boost fine‑tuning efficiency.
+- Transitioned from self-led GenAI research to enterprise-grade healthcare deployments.
+
+## Education
+- Bachelor of Technology (B.Tech), Mechanical Engineering  
+  Kakatiya Institute of Technology and Science (KITS), Warangal, Telangana  
+  CGPA: 6.53
+
+## Additional Highlights
+- Leadership: Tech roadmap ownership, sprint planning, code reviews, mentoring AI/full‑stack teams.
+- Security & Compliance: Security-driven development; emphasis on IP protection and compliance (CDISC/CDASH).
+- Cloud & Reliability: AWS/GCP-based MLOps pipelines; focus on reliability, scalability, and cost efficiency.
+- Delivery Model: Product and service delivery with reusable SaaS components for faster client onboarding.
+
+## Tools and Technologies
+- Languages & Frameworks: Python, SQL, FastAPI, PyTorch, scikit‑learn, Hugging Face, Gradio
+- LLM & Agent Frameworks: LangChain, AutoGen, CrewAI
+- Databases: PostgreSQL, MongoDB; Vector DBs (FAISS, Pinecone, Qdrant, Weaviate)
+- Knowledge Graphs: Neo4j; RDF, SPARQL
+- Cloud & DevOps: Docker, CI/CD, AWS (Lambda, SageMaker), Azure, Google Cloud
+- Document Processing: PyMuPDF, PyMuPDF4LLM
+- MLOps & Observability: Model versioning, monitoring, evaluation frameworks (LLMJudge, custom metrics)
+
+## Professional Profiles
+- LinkedIn: https://www.linkedin.com/in/dasari-sai-nithish-700797265/
+- GitHub: https://github.com/dsnme013
+
+## Keywords
+GenAI, Agentic AI, LLMs, RAG, Multi-Agent Systems, SaaS Architecture, RBAC, Multi‑Tenant, AWS, GCP, MLOps, FastAPI, Docker, Neo4j, RDF, SPARQL, FAISS, Pinecone, Qdrant, Weaviate, PostgreSQL, MongoDB, LangChain, AutoGen, CrewAI, GPT‑4, LLaMA, QLoRA, Unsloth, PEFT, Clinical Trials, CDISC, CDASH, Healthcare AI, Recruitment Automation, EdTech AI, Security, IP Protection, Cost Optimization, Evaluation Frameworks, LLMJudge.

@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD-Based Resume Enhancer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .main-container {
+            padding: 40px 0;
+        }
+        
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: none;
+            margin-bottom: 20px;
+            background: white;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 20px;
+        }
+        
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .mode-card {
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .mode-card.path-a {
+            border-color: #4caf50;
+        }
+        
+        .mode-card.path-a.selected {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(56, 142, 60, 0.1) 100%);
+            border-color: #4caf50;
+        }
+        
+        .mode-card.path-b {
+            border-color: #ff9800;
+        }
+        
+        .mode-card.path-b.selected {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(245, 124, 0, 0.1) 100%);
+            border-color: #ff9800;
+        }
+        
+        .mode-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .mode-card.path-a .mode-icon {
+            color: #4caf50;
+        }
+        
+        .mode-card.path-b .mode-icon {
+            color: #ff9800;
+        }
+        
+        .input-section {
+            display: none;
+        }
+        
+        .input-section.active {
+            display: block;
+        }
+        
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            background-color: #e9ecef;
+            border-color: #764ba2;
+        }
+        
+        .upload-area i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .question-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        
+        .answer-btn {
+            flex: 1;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid #667eea;
+            background-color: white;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .answer-btn:hover {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        .answer-btn.selected-yes {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+        
+        .answer-btn.selected-no {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+        
+        /* Job Links Styling */
+        .job-link-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .job-link-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border-left-color: #28a745;
+        }
+        
+        .job-link-card.selected {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left-color: #28a745;
+            border-left-width: 8px;
+        }
+        
+        .job-title {
+            color: #667eea;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .job-company {
+            color: #495057;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .job-location {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+        
+        .job-match {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #ffc107;
+            color: #000;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        
+        .job-match.high {
+            background: #28a745;
+            color: white;
+        }
+        
+        .job-match.medium {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .job-match.low {
+            background: #dc3545;
+            color: white;
+        }
+        
+        /* Final ATS Score */
+        .final-ats-score {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        }
+        
+        .final-ats-score h2 {
+            font-size: 3em;
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .final-ats-score p {
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+        }
+        
+        .improvement-badge {
+            background: white;
+            color: #28a745;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 1.3em;
+        }
+        
+        /* Comparison View - AUTO-EXPANDING (Shows Full Resume) */
+        .comparison-wrapper {
+            width: 100%;
+            clear: both;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+            width: 100%;
+            min-height: 700px;  /* Minimum height, but expands to content */
+        }
+        
+        .comparison-box {
+            background: #f8f9fa;
+            padding: 0;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            overflow: visible;  /* Changed from hidden - allows content to expand */
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            position: relative;
+        }
+        
+        .comparison-box h5 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 0;
+            margin: 0;
+            font-size: 1.1em;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .comparison-box h5 i {
+            margin-right: 8px;
+        }
+        
+        .comparison-content {
+            padding: 20px;
+            overflow-y: visible;  /* Changed from auto - no scrollbar, shows all content */
+            flex-grow: 1;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 992px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .comparison-box {
+                min-height: 400px;
+            }
+        }
+        
+        .comparison-box:first-child {
+            border-left: 4px solid #dc3545;
+        }
+        
+        .comparison-box:last-child {
+            border-left: 4px solid #28a745;
+        }
+        
+        .comparison-content h1, 
+        .comparison-content h2 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+        }
+        
+        .comparison-content h3 {
+            color: #764ba2;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .comparison-content h4 {
+            color: #495057;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .comparison-content ul, 
+        .comparison-content ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-content li {
+            margin-bottom: 8px;
+        }
+        
+        .comparison-content p {
+            margin-bottom: 12px;
+        }
+        
+        .comparison-content strong {
+            color: #333;
+        }
+        
+        .comparison-content a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .comparison-content a:hover {
+            text-decoration: underline;
+        }
+        
+        /* INTELLIGENT PHRASE-LEVEL HIGHLIGHTING */
+        /* Only highlight complete meaningful additions */
+        .highlight-added {
+            background-color: #d4edda;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #155724;
+            border-bottom: 2px solid #28a745;
+            display: inline;
+            box-shadow: 0 1px 3px rgba(21, 87, 36, 0.1);
+        }
+        
+        /* For entire new bullet points */
+        .comparison-content li.new-skill {
+            background-color: rgba(212, 237, 218, 0.3);
+            padding: 12px 15px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        
+        /* For new sections */
+        .new-section {
+            background-color: rgba(212, 237, 218, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+        }
+        
+        /* Summary Section */
+        .summary-wrapper {
+            width: 100%;
+            clear: both;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        #comparison-summary {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 35px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        
+        #comparison-summary h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        #comparison-summary h3 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 18px;
+            font-size: 1.5em;
+            font-weight: 600;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #764ba2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #545b62 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .spinner-border {
+            color: #667eea;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="text-white mb-3">
+                        <i class="fas fa-briefcase"></i> JD-Based Resume Enhancer
+                    </h1>
+                    <p class="text-white">Jobs First → Extract JD Requirements → Targeted Enhancement</p>
+                </div>
+                
+                <!-- Mode Selection -->
+                <div class="card" id="mode-section">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-route"></i> Choose Your Path</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mode-selector">
+                            <div class="mode-card path-a" onclick="selectMode('resume-urls')">
+                                <div class="mode-icon">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <div class="mode-title">PATH A: Resume + URLs</div>
+                                <div class="mode-description">
+                                    <p><strong>Enhancement Mode</strong></p>
+                                    <p>✅ Upload resume</p>
+                                    <p>✅ Add URLs (optional)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mode-card path-b" onclick="selectMode('urls-only')">
+                                <div class="mode-icon">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="mode-title">PATH B: URLs Only</div>
+                                <div class="mode-description">
+                                    <p><strong>Generation Mode</strong></p>
+                                    <p>❌ No resume needed</p>
+                                    <p>✅ LinkedIn required</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resume + URLs Input -->
+                <div class="card input-section" id="resume-urls-section">
+                    <div class="card-header">
+                        <h4 class="mb-0">PATH A: Resume + URLs</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="uploadFormResumeUrls" enctype="multipart/form-data">
+                            <div class="upload-area mb-4" onclick="document.getElementById('resume').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h5>Upload Your Resume</h5>
+                                <p class="text-muted">PDF or DOCX</p>
+                                <input type="file" id="resume" name="resume" accept=".pdf,.docx" hidden required>
+                            </div>
+                            <div id="file-name" class="text-center mb-3"></div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fab fa-linkedin"></i> LinkedIn URL (Optional)</label>
+                                <input type="url" class="form-control" name="linkedin_url" 
+                                       placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fab fa-github"></i> GitHub URL (Optional)</label>
+                                <input type="url" class="form-control" name="github_url" 
+                                       placeholder="https://github.com/yourusername">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fas fa-briefcase"></i> Portfolio URL (Optional)</label>
+                                <input type="url" class="form-control" name="portfolio_url" 
+                                       placeholder="https://yourportfolio.com">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fas fa-map-marker-alt"></i> Location <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="location" 
+                                       value="India" required>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-rocket"></i> Start JD-Based Enhancement
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- URLs Only Input -->
+                <div class="card input-section" id="urls-only-section">
+                    <div class="card-header">
+                        <h4 class="mb-0">PATH B: URLs Only</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="uploadFormUrlsOnly">
+                            <div class="alert alert-warning">
+                                <strong>No Resume Needed!</strong> LinkedIn is required.
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fab fa-linkedin"></i> LinkedIn URL <span class="text-danger">*</span></label>
+                                <input type="url" class="form-control" name="linkedin_url" 
+                                       placeholder="https://linkedin.com/in/yourprofile" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fab fa-github"></i> GitHub URL (Optional)</label>
+                                <input type="url" class="form-control" name="github_url" 
+                                       placeholder="https://github.com/yourusername">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fas fa-briefcase"></i> Portfolio URL (Optional)</label>
+                                <input type="url" class="form-control" name="portfolio_url" 
+                                       placeholder="https://yourportfolio.com">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label><i class="fas fa-map-marker-alt"></i> Location <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="location" 
+                                       value="India" required>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-magic"></i> Generate Resume from Profiles
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Loading -->
+                <div class="card" id="loading" style="display: none;">
+                    <div class="card-body text-center py-5">
+                        <div class="spinner-border mb-3" style="width: 3rem; height: 3rem;"></div>
+                        <h5 id="loading-message">Processing...</h5>
+                        <p class="text-muted" id="loading-detail"></p>
+                    </div>
+                </div>
+                
+                <!-- ATS Score + Job Links -->
+                <div class="card" id="ats-section" style="display: none;">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-chart-line"></i> Initial ATS Score & Job Selection</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="ats-score-content"></div>
+                        
+                        <hr class="my-4">
+                        
+                        <h4 class="mb-3"><i class="fas fa-briefcase"></i> Select a Job to Extract JD & Get Questions:</h4>
+                        <p class="text-muted">Click on a job below. We'll extract the JD from that URL and ask you about missing skills.</p>
+                        
+                        <div id="job-links-container"></div>
+                    </div>
+                </div>
+                
+                <!-- Questions -->
+                <div class="card" id="questions-section" style="display: none;">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-question-circle"></i> Questions Based on Job Description</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>JD Extracted from:</strong> <span id="selected-job-title">Job Title</span><br>
+                            <strong>Missing Skills Identified:</strong> <span id="missing-skills-count">0</span>
+                        </div>
+                        
+                        <div id="questions-container"></div>
+                        
+                        <div class="text-center mt-4">
+                            <button id="submit-answers" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check-circle"></i> Submit & Enhance Resume
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Results -->
+                <div id="results-section" style="display: none;">
+                    <!-- Final ATS Score Card -->
+                    <div class="final-ats-score" id="final-ats-card">
+                        <h2><i class="fas fa-trophy"></i> Final ATS Score: <span id="final-score">8.7</span>/10</h2>
+                        <p>Your resume has been significantly improved!</p>
+                        <div class="improvement-badge">
+                            <i class="fas fa-arrow-up"></i> +<span id="improvement-value">2.2</span> Points 
+                            (+<span id="improvement-percent">34</span>%)
+                        </div>
+                    </div>
+                    
+                    <!-- Comparison -->
+                    <div class="card" id="comparison-card">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-exchange-alt"></i> Comparison: Before vs After</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info mb-3">
+                                <i class="fas fa-lightbulb"></i> 
+                                <strong>Complete resumes shown below.</strong> 
+                                <strong style="background: #d4edda; padding: 2px 8px; border-radius: 3px; color: #155724;">Green highlights</strong> 
+                                show complete skills/phrases added from JD (based on your YES answers).
+                            </div>
+                            
+                            <div class="comparison-wrapper">
+                                <div class="comparison-container">
+                                    <div class="comparison-box">
+                                        <h5><i class="fas fa-file"></i> Original Resume</h5>
+                                        <div class="comparison-content" id="original-resume"></div>
+                                    </div>
+                                    <div class="comparison-box">
+                                        <h5><i class="fas fa-file-alt"></i> Enhanced Resume (Smart Highlights)</h5>
+                                        <div class="comparison-content" id="enhanced-resume"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-wrapper" id="summary-wrapper" style="display: none;">
+                                <div id="comparison-summary"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <button class="btn btn-success btn-lg" onclick="downloadResults()">
+                            <i class="fas fa-download"></i> Download All Results
+                        </button>
+                        <button class="btn btn-secondary btn-lg ms-2" onclick="location.reload()">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Error -->
+                <div class="alert alert-danger" id="error" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="error-message"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        let sessionData = {};
+        let userAnswers = {};
+        let selectedMode = null;
+        let selectedJobUrl = null;
+        let selectedJobTitle = null;
+        
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('selected'));
+            document.querySelectorAll('.input-section').forEach(section => section.classList.remove('active'));
+            
+            if (mode === 'resume-urls') {
+                document.querySelector('.mode-card.path-a').classList.add('selected');
+                document.getElementById('resume-urls-section').classList.add('active');
+            } else {
+                document.querySelector('.mode-card.path-b').classList.add('selected');
+                document.getElementById('urls-only-section').classList.add('active');
+            }
+            
+            setTimeout(() => {
+                document.querySelector('.input-section.active').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+        
+        function selectJob(jobId, jobUrl, jobTitle) {
+            selectedJobUrl = jobUrl;
+            selectedJobTitle = jobTitle;
+            
+            document.querySelectorAll('.job-link-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            showLoading('Extracting JD...', `Analyzing ${jobTitle} and generating questions...`);
+            hideError();
+            
+            fetch('/select-job', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    temp_id: sessionData.temp_id,
+                    job_url: jobUrl,
+                    job_title: jobTitle
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                hideLoading();
+                
+                if (data.success) {
+                    document.getElementById('ats-section').style.display = 'none';
+                    
+                    document.getElementById('selected-job-title').textContent = data.job_title;
+                    document.getElementById('missing-skills-count').textContent = data.missing_skills_count;
+                    
+                    displayQuestions(data.questions);
+                } else {
+                    throw new Error(data.error || 'Failed to extract JD');
+                }
+            })
+            .catch(error => {
+                hideLoading();
+                showError(error.message);
+                document.getElementById('ats-section').style.display = 'block';
+            });
+        }
+        
+        document.getElementById('resume')?.addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.getElementById('file-name').innerHTML = 
+                    `<i class="fas fa-file"></i> <strong>${fileName}</strong>`;
+            }
+        });
+        
+        document.getElementById('uploadFormResumeUrls').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await submitForm(this, 'resume-urls');
+        });
+        
+        document.getElementById('uploadFormUrlsOnly').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await submitForm(this, 'urls-only');
+        });
+        
+        async function submitForm(form, mode) {
+            const formData = new FormData(form);
+            
+            showLoading('Processing...', 'Finding jobs, extracting JDs, and analyzing your profile...');
+            hideError();
+            document.getElementById('mode-section').style.display = 'none';
+            document.querySelectorAll('.input-section').forEach(s => s.style.display = 'none');
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    sessionData = {
+                        temp_id: data.temp_id,
+                        location: data.location,
+                        ats_score: data.ats_score,
+                        initial_ats_score: data.initial_ats_score,
+                        jobs_and_jds: data.jobs_and_jds,
+                        mode: data.mode
+                    };
+                    
+                    hideLoading();
+                    
+                    if (data.ats_score && data.ats_score.trim()) {
+                        document.getElementById('ats-score-content').innerHTML = marked.parse(data.ats_score);
+                        
+                        if (data.job_links && data.job_links.length > 0) {
+                            displayJobLinks(data.job_links);
+                        }
+                        
+                        document.getElementById('ats-section').style.display = 'block';
+                        document.getElementById('ats-section').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        showError('Could not calculate ATS score. Please try again.');
+                    }
+                } else {
+                    throw new Error(data.error || 'Processing failed');
+                }
+            } catch (error) {
+                hideLoading();
+                showError(error.message);
+                document.getElementById('mode-section').style.display = 'block';
+            }
+        }
+        
+        function displayJobLinks(jobLinks) {
+            const container = document.getElementById('job-links-container');
+            container.innerHTML = '';
+            
+            jobLinks.forEach(job => {
+                const matchClass = job.match_percent >= 70 ? 'high' : (job.match_percent >= 60 ? 'medium' : 'low');
+                
+                const jobDiv = document.createElement('div');
+                jobDiv.className = 'job-link-card';
+                jobDiv.onclick = () => selectJob(job.id, job.url, job.title);
+                
+                jobDiv.innerHTML = `
+                    <div class="job-title">
+                        <i class="fas fa-building"></i> ${job.title}
+                    </div>
+                    <div class="job-company">
+                        <i class="fas fa-briefcase"></i> ${job.company}
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i> ${job.location}
+                    </div>
+                    <div class="mt-2">
+                        <span class="job-match ${matchClass}">Current Match: ${job.match_percent}%</span>
+                    </div>
+                `;
+                
+                container.appendChild(jobDiv);
+            });
+        }
+        
+        function displayQuestions(questions) {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            userAnswers = {};
+            
+            questions.forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                questionDiv.innerHTML = `
+                    <div class="question-text">
+                        <i class="fas fa-check-circle" style="color: #667eea;"></i>
+                        ${question}
+                    </div>
+                    <div class="answer-buttons" style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="answer-btn" onclick="selectAnswer(${index}, 'yes', this)">
+                            <i class="fas fa-thumbs-up"></i> YES
+                        </button>
+                        <button class="answer-btn" onclick="selectAnswer(${index}, 'no', this)">
+                            <i class="fas fa-thumbs-down"></i> NO
+                        </button>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+                userAnswers[question] = null;
+            });
+            
+            document.getElementById('questions-section').style.display = 'block';
+            document.getElementById('questions-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function selectAnswer(index, answer, button) {
+            const questions = Object.keys(userAnswers);
+            const question = questions[index];
+            userAnswers[question] = answer;
+            
+            const buttons = button.parentElement.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => btn.classList.remove('selected-yes', 'selected-no'));
+            
+            button.classList.add(answer === 'yes' ? 'selected-yes' : 'selected-no');
+        }
+        
+        document.getElementById('submit-answers').addEventListener('click', async function() {
+            const unanswered = Object.values(userAnswers).filter(a => a === null).length;
+            if (unanswered > 0) {
+                showError(`Please answer all ${unanswered} remaining question(s)`);
+                return;
+            }
+            
+            showLoading('Enhancing resume...', 'Adding confirmed skills and generating comparison...');
+            document.getElementById('questions-section').style.display = 'none';
+            document.getElementById('ats-section').style.display = 'none';
+            hideError();
+            
+            try {
+                const response = await fetch('/process-answers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        temp_id: sessionData.temp_id,
+                        location: sessionData.location,
+                        ats_score: sessionData.ats_score,
+                        initial_ats_score: sessionData.initial_ats_score,
+                        answers: userAnswers
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    hideLoading();
+                    displayResults(data.results);
+                } else {
+                    throw new Error(data.error || 'Processing failed');
+                }
+            } catch (error) {
+                hideLoading();
+                showError(error.message);
+                document.getElementById('questions-section').style.display = 'block';
+            }
+        });
+        
+        // INTELLIGENT PHRASE-LEVEL HIGHLIGHTING
+        // Only highlights complete skills/phrases that were ACTUALLY added
+        function intelligentHighlight(original, enhanced, yesAnswers) {
+            console.log('Starting intelligent highlighting...');
+            console.log('YES Answers:', yesAnswers);
+            
+            // Extract skill phrases from YES answers
+            const skillPhrases = yesAnswers.map(q => {
+                // Extract the main skill/phrase from the question
+                // Example: "Do you have experience with TensorFlow?" -> "TensorFlow"
+                // Example: "Are you skilled in Deep Learning?" -> "Deep Learning"
+                
+                // Remove question words and extract the skill
+                let skill = q.replace(/^(Do you have experience|Are you skilled|Can you|Have you worked)/gi, '')
+                    .replace(/\?$/g, '')
+                    .replace(/^(with|in|on|using)\s+/gi, '')
+                    .trim();
+                
+                // Clean up common phrases
+                skill = skill.replace(/experience with/gi, '')
+                    .replace(/knowledge of/gi, '')
+                    .replace(/familiar with/gi, '')
+                    .trim();
+                
+                return skill;
+            }).filter(s => s.length > 2);
+            
+            console.log('Extracted skill phrases:', skillPhrases);
+            
+            // Parse markdown to HTML
+            let enhancedHtml = marked.parse(enhanced);
+            
+            // Highlight each skill phrase ONCE
+            skillPhrases.forEach(phrase => {
+                // Create case-insensitive regex that matches whole phrases
+                const regex = new RegExp(`\\b(${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
+                
+                // Find first occurrence and highlight it
+                if (regex.test(enhancedHtml)) {
+                    enhancedHtml = enhancedHtml.replace(regex, (match) => {
+                        return `<span class="highlight-added">${match}</span>`;
+                    });
+                    console.log(`Highlighted: ${phrase}`);
+                }
+            });
+            
+            // Also detect new bullet points (complete additions)
+            // Look for <li> elements that contain the skill phrases
+            enhancedHtml = enhancedHtml.replace(/<li>(.*?)<\/li>/gi, (match, content) => {
+                // Check if this bullet point contains any of our confirmed skills
+                const containsNewSkill = skillPhrases.some(phrase => 
+                    new RegExp(phrase, 'i').test(content)
+                );
+                
+                if (containsNewSkill) {
+                    return `<li class="new-skill">${content}</li>`;
+                }
+                return match;
+            });
+            
+            return enhancedHtml;
+        }
+        
+        function displayResults(results) {
+            // Display Final ATS Score
+            document.getElementById('final-score').textContent = results.final_ats_score;
+            document.getElementById('improvement-value').textContent = results.improvement;
+            document.getElementById('improvement-percent').textContent = results.improvement_percent;
+            
+            // Get YES answers for intelligent highlighting
+            const yesAnswers = Object.entries(userAnswers)
+                .filter(([q, a]) => a === 'yes')
+                .map(([q, a]) => q);
+            
+            console.log('Confirmed skills (YES answers):', yesAnswers);
+            
+            // Display original (no highlighting)
+            const originalHtml = marked.parse(results.original);
+            document.getElementById('original-resume').innerHTML = originalHtml;
+            
+            // Display enhanced with INTELLIGENT highlighting
+            const enhancedHtml = intelligentHighlight(results.original, results.enhanced, yesAnswers);
+            document.getElementById('enhanced-resume').innerHTML = enhancedHtml;
+            
+            // Show comparison summary if exists
+            if (results.comparison && results.comparison.trim()) {
+                document.getElementById('comparison-summary').innerHTML = marked.parse(results.comparison);
+                document.getElementById('summary-wrapper').style.display = 'block';
+            }
+            
+            // NO SYNCHRONIZED SCROLLING (since there are no scrollbars - full content shown)
+            
+            // Show results section
+            document.getElementById('results-section').style.display = 'block';
+            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function downloadResults() {
+            let content = `
+JD-BASED RESUME ENHANCEMENT RESULTS
+===================================
+`;
+            
+            const atsContent = document.getElementById('ats-score-content')?.innerText;
+            if (atsContent) {
+                content += `
+ATS SCORE
+---------
+${atsContent}
+`;
+            }
+            
+            const comparisonContent = document.getElementById('comparison-summary')?.innerText;
+            if (comparisonContent) {
+                content += `
+COMPARISON SUMMARY
+------------------
+${comparisonContent}
+`;
+            }
+            
+            content += `
+ORIGINAL RESUME
+---------------
+${document.getElementById('original-resume')?.innerText || ''}
+`;
+            
+            content += `
+ENHANCED RESUME
+---------------
+${document.getElementById('enhanced-resume')?.innerText || ''}
+`;
+            
+            content += `
+Generated by JD-Based Resume Enhancer
+Date: ${new Date().toLocaleDateString()}
+            `;
+            
+            const blob = new Blob([content.trim()], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jd-based-resume-enhancement.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function showLoading(message, detail) {
+            document.getElementById('loading-message').textContent = message;
+            document.getElementById('loading-detail').textContent = detail;
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        function showError(message) {
+            document.getElementById('error-message').textContent = message;
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

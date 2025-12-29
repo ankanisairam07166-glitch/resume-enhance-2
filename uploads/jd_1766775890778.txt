@@ -1,0 +1,51 @@
+Job Title: Product Manager  
+Company: Wadhwani AI  
+Location: Bangalore, Karnataka, India  
+Employment Type: Full-time  
+
+Company Info:
+Wadhwani AI is a nonprofit research institute and global hub developing AI solutions to address challenges in health, agriculture, education, and more, targeting societal good in low- and middle-income countries. The organization collaborates with governments, multilaterals, and implementation partners to build, deploy, and scale AI-driven programs that create measurable impact. Wadhwani AI focuses on responsible AI, evidence-based design, and rigorous evaluation, ensuring that solutions are sustainable, equitable, and context-appropriate.
+
+Responsibilities:
+- Drive the end-to-end product lifecycle for AI products—from discovery and user research through deployment and scaling—with a focus on public sector and social impact domains.
+- Partner with cross-functional teams including engineers, data scientists, researchers, designers, and field operations to define product vision, strategy, roadmap, and success metrics.
+- Conduct stakeholder engagement with government, NGOs, and implementation partners to gather requirements, align expectations, and ensure adoption and impact.
+- Translate complex technical and user needs into clear product requirements, user stories, and acceptance criteria, ensuring timely and quality releases.
+- Lead prioritization across competing demands using frameworks and data, balancing impact, feasibility, and risk.
+- Define and monitor product KPIs and outcomes; use data and field insights to drive iterative improvements.
+- Ensure responsible, safe, and ethical AI practices are embedded in product decisions, including privacy, fairness, explainability, and human-in-the-loop considerations.
+- Oversee pilots and deployments in the field; coordinate training, onboarding, and change management with partners.
+- Prepare and deliver product documentation, demos, and presentations for internal and external stakeholders.
+- Manage risks, dependencies, and program timelines; facilitate decision-making and clear communication.
+- Champion user-centered design and continuous discovery, especially in resource-constrained and multilingual environments.
+
+Required Skills:
+- Proven experience owning product lifecycle for data or AI/ML-driven products, from discovery through scale.
+- Strong product sense and user empathy, with experience conducting user research and translating findings into product decisions.
+- Ability to work with engineering and data science teams; fluency in discussing trade-offs, data requirements, model performance, and deployment constraints.
+- Excellent communication and stakeholder management skills across technical and non-technical audiences, including government or large enterprises.
+- Strong analytical skills; comfort with defining metrics, dashboards, and making data-informed decisions.
+- Demonstrated ability to prioritize, manage ambiguity, and deliver in fast-paced, multi-stakeholder environments.
+- Structured problem-solving and documentation skills; proficiency with product management tools (e.g., roadmapping, backlog management, issue tracking).
+- Commitment to responsible AI and ethical considerations in product development.
+
+Preferred Skills:
+- Experience working in the public sector or with social impact programs in health, agriculture, or education.
+- Background in AI/ML products, data platforms, or decision-support tools deployed at scale.
+- Familiarity with India’s government systems, public health programs, or agricultural extension services.
+- Experience running field pilots, training programs, and implementations in low-resource settings.
+- Exposure to MLOps, data pipelines, privacy and security practices, and human-in-the-loop workflows.
+- Comfort with multilingual products and UX for diverse user groups including frontline workers.
+
+Qualifications:
+- Bachelor’s degree in engineering, computer science, design, or related field; advanced degree (MBA, public policy, data science, or related) is a plus.
+- 4+ years of product management experience, including at least 2 years working with AI/ML or data-driven products.
+- Track record of launching and iterating products in collaboration with cross-functional teams.
+- Demonstrated impact through measurable outcomes and adoption.
+
+Additional Details:
+- Role type: Full-time  
+- Location: Bangalore, Karnataka, India  
+- Organization: Wadhwani AI (Wadhwani Institute for Artificial Intelligence)
+
+Note: This answer provides the complete job description content extracted and organized as requested.
